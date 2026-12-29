@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PustyLokal | Opróżnianie, skuwanie i rozbiórki – lokal gotowy do remontu</title>
+<meta name="description" content="Opróżniamy mieszkania, demontujemy wyposażenie, skuwamy płytki i wylewki, zrywamy podłogi i tapety. Wywozimy gruz i zostawiamy pusty, czysty lokal gotowy do remontu.">
+<meta name="theme-color" content="#0f100d">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="assets/remont.webp">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<noscript><style>#loader{display:none}body.loading{overflow:auto}.reveal-up,.card,.hero-title .line>span{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="loading">
+
+<!-- PRELOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-word"><span>Pusty</span><span>Lokal</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-meta"><span>Opróżniamy stronę…</span><b id="loadNum">0</b></div>
+  </div>
+</div>
+
+<!-- KURSOR + PASEK POSTĘPU -->
+<div id="cursor" aria-hidden="true"><span></span></div>
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 12h6m-6 4h4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="drag" viewBox="0 0 28 24"><path d="m10 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#start" data-magnetic><img src="assets/mark.svg" alt=""><span>Pusty<b>Lokal</b></span></a>
+    <nav id="nav">
+      <a href="#uslugi" data-scramble>Usługi</a>
+      <a href="#efekt" data-scramble>Przed i po</a>
+      <a href="#sprobuj" data-scramble>Spróbuj</a>
+      <a href="#proces" data-scramble>Jak działamy</a>
+      <a href="#faq" data-scramble>FAQ</a>
+    </nav>
+    <button class="btn small" data-ask data-magnetic><svg><use href="#quote"/></svg>Wycena</button>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="start">
+
+<!-- HERO -->
+<section class="hero" aria-label="PustyLokal">
+  <div class="hero-bg"><img src="assets/remont.webp" alt=""></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="label reveal-up"><svg><use href="#pin"/></svg>Słupsk i okolice · rozbiórki bez bałaganu</div>
+    <h1 class="hero-title">
+      <span class="line"><span>Opróżniamy.</span></span>
+      <span class="line"><span>Skuwamy.</span></span>
+      <span class="line"><span><em data-erase>Zostawiamy pusto.</em></span></span>
+    </h1>
+    <div class="hero-foot">
+      <p class="reveal-up">Wynosimy meble, zrywamy podłogi i tapety, skuwamy płytki i wylewki. Wywozimy gruz i oddajemy Ci pusty, zamieciony lokal — gotowy na nowy start.</p>
+      <div class="actions reveal-up">
+        <button class="btn" data-ask data-magnetic><svg><use href="#quote"/></svg>Zapytaj o wycenę</button>
+        <a href="#efekt" class="btn ghost" data-magnetic>Zobacz metamorfozę<svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <button class="peek reveal-up" data-gallery data-cursor="Porównaj" aria-label="Zobacz metamorfozę mieszkania przed i po">
+      <span class="mini"><b><em>Przed</em></b><b><em>Po</em></b><i>‹ ›</i></span>
+      <strong>Metamorfoza pokoju<svg><use href="#arrow"/></svg></strong>
+    </button>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Przewiń</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee-zone" aria-label="Zakres prac">
+  <div class="marquee m1"><div class="track" data-speed="1"></div></div>
+  <div class="marquee m2"><div class="track" data-speed="-1"></div></div>
+</section>
+
+<!-- MANIFEST -->
+<section class="manifest wrap">
+  <div class="label dark-label">Manifest</div>
+  <p class="words" id="manifest">Pusty lokal to czyste konto. Bierzemy na siebie najbrudniejszą część remontu — od starej meblościanki po ostatni worek gruzu — żebyś Ty mógł zacząć od zera, bez kurzu, stresu i szukania pięciu różnych ekip.</p>
+  <div class="stats">
+    <div class="stat"><b data-count="17">0</b><span>rodzajów prac w jednym zleceniu</span></div>
+    <div class="stat"><b data-count="4">0</b><span>proste kroki od zdjęcia do odbioru</span></div>
+    <div class="stat"><b data-count="1">0</b><span>ekipa na całe mieszkanie</span></div>
+    <div class="stat"><b data-count="0" data-from="100" data-suffix="%">100%</b><span>bałaganu zostawionego po nas</span></div>
+  </div>
+</section>
+
+<!-- USŁUGI -->
+<section class="services" id="uslugi">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="label dark-label">Usługi</div>
+        <h2 class="split-h">Jak możemy pomóc?</h2>
+      </div>
+      <div class="filters" aria-label="Filtr usług"><span class="pill"></span><button aria-pressed="true">Wszystkie</button><button aria-pressed="false">Wnętrza</button><button aria-pressed="false">Na zewnątrz</button></div>
+    </div>
+    <div class="cards"></div>
+  </div>
+</section>
+
+<!-- PRZED / PO – PRZYPIĘTE, STEROWANE SCROLLEM -->
+<section class="transform" id="efekt">
+  <div class="sticky">
+    <div class="wrap t-grid">
+      <div class="t-copy">
+        <div class="label">Pełny zakres</div>
+        <h2>Jedna ekipa.<br><em>Zero</em> rzeczy<br>do zostawienia.</h2>
+        <p>Powiedz nam, co chcesz zachować. Resztę wyniesiemy, zdemontujemy zabudowy i usuniemy stare okładziny. Na koniec wywieziemy odpady i zamieciemy pomieszczenia.</p>
+        <div class="meter"><span>Postęp prac</span><b id="tPct">0%</b><i><u id="tBar"></u></i></div>
+        <button class="btn" id="full" data-magnetic><svg><use href="#quote"/></svg>Wybierz pełny zakres</button>
+      </div>
+      <figure class="t-visual">
+        <div class="t-frame">
+          <img src="assets/po.webp" alt="Pusty, uprzątnięty pokój">
+          <img class="t-before" src="assets/przed.webp" alt="Ten sam pokój przed opróżnieniem">
+          <div class="t-line"></div>
+          <span class="tag tag-a">Przed</span><span class="tag tag-b">Po</span>
+        </div>
+        <figcaption>Przewijaj, aby opróżnić pokój. Wizualizacja.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- INTERAKTYWNE SKUWANIE -->
+<section class="play" id="sprobuj">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <div class="label dark-label">Spróbuj sam</div>
+      <h2 class="split-h">Opróżnij pokój jednym ruchem.</h2>
+      <p>Przeciągnij kursorem albo palcem po zdjęciu i usuń stare wyposażenie. Na miejscu robimy to samo, tylko razem z workami gruzu, wynoszeniem i wywozem.</p>
+      <div class="play-stat"><b id="playPct">0%</b><span>pokoju<br>opróżnione</span></div>
+      <div class="play-meter"><i id="playBar"></i></div>
+      <div class="actions"><button class="btn outline" id="playReset">Od nowa</button><button class="btn" data-ask data-magnetic><svg><use href="#quote"/></svg>Zleć to nam</button></div>
+    </div>
+    <div class="play-stage reveal-clip" data-brush>
+      <img src="assets/nowe.webp" alt="Pusty pokój po pracach – wizualizacja">
+      <canvas id="scratch" aria-label="Interaktywne zdjęcie: przeciągnij, aby usunąć stare wyposażenie"></canvas>
+      <canvas id="rubble" aria-hidden="true"></canvas>
+      <span class="play-hint" aria-hidden="true"><svg><use href="#drag"/></svg>Przeciągnij, aby skuwać</span>
+      <div class="play-done" aria-live="polite"><b>Pusto!</b><span>Tak wygląda lokal po naszej ekipie.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES – POZIOMY SCROLL -->
+<section class="process" id="proces">
+  <div class="sticky">
+    <div class="wrap p-head">
+      <div><div class="label dark-label">Proces</div><h2 class="split-h">Jak działamy</h2></div>
+      <div class="p-progress"><i id="pBar"></i></div>
+    </div>
+    <div class="p-track" id="pTrack">
+      <article class="step"><b>01</b><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="2"/><circle cx="21" cy="12" r="2"/><path d="m4 23 8-9 7 8 4-4 6 6"/></svg><h3>Opis i zdjęcia</h3><p>Wybierz prace i podaj metraż. Do zapytania dołącz zdjęcia pomieszczeń lub obiektu, wejścia i miejsca na kontener.</p></article>
+      <article class="step"><b>02</b><svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="23" rx="2"/><path d="M10 2v6m12-6v6M5 12h22m-16 8 4 4 7-8"/></svg><h3>Wycena i termin</h3><p>Ustalamy zakres demontażu, zabezpieczenia i transport odpadów. Jeśli potrzeba oględzin, umawiamy wizytę przed wyceną.</p></article>
+      <article class="step"><b>03</b><svg viewBox="0 0 32 32"><path d="M3 22v-6a13 13 0 0 1 9-12m8 0a13 13 0 0 1 9 12v6M1 22h30v5H1zM12 14V2h8v12"/></svg><h3>Prace rozbiórkowe</h3><p>Zabezpieczamy przejścia i elementy, które zostają. Wynosimy wyposażenie, demontujemy zabudowy i usuwamy wskazane warstwy.</p></article>
+      <article class="step"><b>04</b><svg viewBox="0 0 32 32"><path d="M2 25V7h18v18h-7m7-12h6l4 6v6h-2M2 25h3m15-6h10"/><circle cx="9" cy="25" r="4"/><circle cx="24" cy="25" r="4"/></svg><h3>Wywóz i odbiór</h3><p>Wynosimy worki z gruzem, wywozimy uzgodnione odpady i zamiatamy teren. Razem sprawdzamy wykonane prace.</p></article>
+      <article class="step final"><h3>Twój lokal jest<br><em>pusty.</em></h3><button class="btn" data-ask data-magnetic><svg><use href="#quote"/></svg>Zacznij od kroku 01</button></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="wrap faq">
+  <div class="faq-side"><div class="label dark-label">FAQ</div><h2 class="split-h">O co pytają klienci?</h2><p>Nie ma tu Twojego pytania? Dopisz je w zapytaniu o wycenę.</p></div>
+  <div class="faq-list">
+    <details><summary>Od czego zależy cena?<i></i></summary><div class="ans"><p>Liczy się powierzchnia i rodzaj materiału, grubość wylewki, ilość wyposażenia oraz gruzu. Na koszt wynoszenia wpływa też piętro, dostęp do windy i odległość do auta lub kontenera.</p></div></details>
+    <details><summary>Czy można zamówić tylko skuwanie płytek?<i></i></summary><div class="ans"><p>Tak. Możesz zlecić pojedynczą pracę w łazience, kuchni lub na balkonie. Zaznacz osobno, jeśli gruz mamy też wynieść i wywieźć.</p></div></details>
+    <details><summary>Co oznacza lokal gotowy do remontu?<i></i></summary><div class="ans"><p>Po pełnym zakresie lokal jest opróżniony i zamieciony, a wskazane okładziny i wyposażenie usunięte. Wyrównywanie ścian i podłóg, naprawy podłoża oraz mycie okien wymagają osobnego ustalenia.</p></div></details>
+    <details><summary>Czy można wyburzyć każdą ścianę?<i></i></summary><div class="ans"><p>Przed wyceną sprawdzamy, czy to ściana działowa, gdzie biegną instalacje i jaką dokumentację ma właściciel. Przy wątpliwościach potrzebna jest ocena konstruktora. Ingerencja w konstrukcję nie wchodzi w standardowy zakres.</p></div></details>
+    <details><summary>Jak przygotować obiekt na zewnątrz?<i></i></summary><div class="ans"><p>Prześlij wymiary, zdjęcia z kilku stron i szerokość wjazdu. Zaznacz, czy trzeba usunąć fundamenty. Przed rozpoczęciem ustalamy dostęp, potrzebne dokumenty oraz sposób zabezpieczenia instalacji i otoczenia.</p></div></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2 class="cta-title" aria-label="Co mamy usunąć?"><span data-fill>Co mamy</span><span data-fill>usunąć?</span></h2>
+    <button class="btn huge" data-ask data-magnetic><svg><use href="#quote"/></svg>Przygotuj zapytanie</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap bar">
+    <a class="logo" href="#start"><img src="assets/mark.svg" alt=""><span>Pusty<b>Lokal</b></span></a>
+    <span class="where">Słupsk i okolice</span>
+    <a href="#uslugi">Usługi</a><a href="#faq">FAQ</a><button data-ask>Kontakt</button>
+  </div>
+  <div class="giant" aria-hidden="true"><span>PUSTY</span><span>LOKAL</span></div>
+  <div class="wrap copy"><span>© <span id="year"></span> PustyLokal</span><a class="powered" href="https://www.revserwis.pl" target="_blank" rel="noopener">Powered by <b>www.revserwis.pl</b><svg><use href="#arrow"/></svg></a><a href="#start">Do góry ↑</a></div>
+</footer>
+
+<a href="#start" id="toTop" aria-label="Wróć na górę"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="val"/></svg><span>↑</span></a>
+
+<!-- DIALOGI -->
+<dialog id="gallery" aria-label="Wizualizacja przed i po">
+  <button class="close" aria-label="Zamknij">×</button>
+  <div class="compare" data-cursor="Przesuń">
+    <img src="assets/nowe.webp" alt="Mieszkanie przygotowane do remontu">
+    <img src="assets/stare.webp" alt="Mieszkanie z meblami i tapetami">
+    <span>Przed</span><span>Po</span>
+    <i><svg><use href="#drag"/></svg></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Przesuń, żeby porównać mieszkanie przed i po pracach">
+  </div>
+  <p>Przesuń suwak, aby porównać pokój przed opróżnieniem i po pracach. Wizualizacja.</p>
+</dialog>
+
+<dialog id="detail" aria-labelledby="jobTitle">
+  <button class="close" aria-label="Zamknij">×</button>
+  <img alt="">
+  <div class="pad"><h2 id="jobTitle"></h2><p></p><ul></ul><strong>Wybierz zakres prac</strong><div class="options" id="pick"></div><button class="btn" id="include">Dodaj do zapytania</button></div>
+</dialog>
+
+<dialog id="ask" aria-labelledby="title">
+  <button class="close" aria-label="Zamknij">×</button>
+  <div class="pad"><h2 id="title">Zapytanie o wycenę</h2>
+    <form><fieldset><legend>Jakie prace planujesz?</legend><div class="options"></div></fieldset>
+      <div class="fields"><label>Miejscowość<input name="town" placeholder="np. Słupsk" maxlength="100"></label><label>Powierzchnia (m²)<input name="area" type="number" min="0.1" max="999999" step="any" placeholder="np. 55"></label></div>
+      <label>Dostęp do miejsca prac<input name="access" placeholder="Np. 3. piętro bez windy, podjazd pod budynek"></label>
+      <label>Dodatkowe informacje<textarea rows="3" name="note" placeholder="Co zostaje? Co usunąć? Jaki termin Ci odpowiada?"></textarea></label>
+      <button class="btn">Przygotuj wiadomość</button>
+    </form>
+    <div id="result" hidden><label>Treść zapytania<textarea rows="9" id="message"></textarea></label>
+      <p>Wybierz odbiorcę w swojej aplikacji. Do wiadomości możesz dołączyć zdjęcia miejsca prac.</p>
+      <div class="actions"><button id="send" class="btn">Udostępnij</button><button id="save" class="btn outline">Kopiuj tekst</button></div>
+      <p role="status"></p><button id="back">Edytuj zakres prac</button></div>
+  </div>
+</dialog>
+</body>
+</html>
