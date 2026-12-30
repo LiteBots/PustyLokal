@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PustyLokal | Opróżnianie, skuwanie i rozbiórki – lokal gotowy do remontu</title>
+<meta name="description" content="Opróżniamy mieszkania, demontujemy wyposażenie, skuwamy płytki i wylewki, zrywamy podłogi i tapety. Wywozimy gruz i zostawiamy pusty lokal gotowy do remontu. Malujemy wewnątrz i na zewnątrz.">
+<meta name="theme-color" content="#0f100d">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="assets/remont.webp">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"PustyLokal","description":"Opróżnianie lokali, demontaż, skuwanie, rozbiórki i malowanie.","telephone":"+48735396534","email":"kontakt@revserwis.pl","areaServed":"Słupsk i okolice"}</script>
+<script src="app.js" defer></script>
+<script src="wall.js" defer></script>
+<noscript><style>#loader{display:none}body.loading{overflow:auto}.reveal-up,.card,.hero-title .line>span{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="loading">
+
+<!-- PRELOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-word"><span>Pusty</span><span>Lokal</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-meta"><span>Opróżniamy stronę…</span><b id="loadNum">0</b></div>
+  </div>
+</div>
+
+<!-- KURSOR + PASEK POSTĘPU -->
+<div id="cursor" aria-hidden="true"><span></span></div>
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="drag" viewBox="0 0 28 24"><path d="m10 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#start" data-magnetic><img src="assets/mark.svg" alt=""><span>Pusty<b>Lokal</b></span></a>
+    <nav id="nav">
+      <a href="#uslugi" data-scramble>Usługi</a>
+      <a href="#plan" data-scramble>Plan prac</a>
+      <a href="#efekt" data-scramble>Przed i po</a>
+      
+      <a href="#proces" data-scramble>Jak działamy</a>
+      <a href="#faq" data-scramble>FAQ</a>
+      <a href="#kontakt" data-scramble>Kontakt</a>
+    </nav>
+    <a href="tel:+48735396534" class="tel" aria-label="Zadzwoń: 735 396 534"><svg><use href="#phone"/></svg><span>735 396 534</span></a>
+    <a class="btn small" data-mail href="mailto:kontakt@revserwis.pl" data-magnetic><svg><use href="#mail"/></svg>Napisz</a>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="start">
+
+<!-- HERO -->
+<section class="hero" aria-label="PustyLokal">
+  <div class="hero-bg"><img src="assets/remont.webp" alt=""></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="label reveal-up"><svg><use href="#pin"/></svg>Słupsk i okolice · rozbiórki bez bałaganu</div>
+    <h1 class="hero-title">
+      <span class="line"><span>Opróżniamy.</span></span>
+      <span class="line"><span>Skuwamy.</span></span>
+      <span class="line"><span><em data-erase>Zostawiamy pusto.</em></span></span>
+    </h1>
+    <div class="hero-foot">
+      <p class="reveal-up">Wynosimy meble, zrywamy podłogi i tapety, skuwamy płytki i wylewki. Wywozimy gruz i oddajemy Ci pusty, zamieciony lokal — gotowy na nowy start.</p>
+      <div class="actions reveal-up">
+        <a class="btn" data-mail href="mailto:kontakt@revserwis.pl" data-magnetic><svg><use href="#mail"/></svg>Zapytaj o wycenę</a>
+        <a href="tel:+48735396534" class="btn ghost" data-magnetic><svg><use href="#phone"/></svg>735 396 534</a>
+      </div>
+    </div>
+    <button class="peek reveal-up" data-gallery data-cursor="Porównaj" aria-label="Zobacz metamorfozę mieszkania przed i po">
+      <span class="mini"><b><em>Przed</em></b><b><em>Po</em></b><i>‹ ›</i></span>
+      <strong>Metamorfoza pokoju<svg><use href="#arrow"/></svg></strong>
+    </button>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Przewiń</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee-zone" aria-label="Zakres prac">
+  <div class="marquee m1"><div class="track" data-speed="1"></div></div>
+  <div class="marquee m2"><div class="track" data-speed="-1"></div></div>
+</section>
+
+<!-- BURZENIE ŚCIANY 3D (wall.js) -->
+<section class="demolition" aria-label="Animacja: młot skuwa płytki i burzy ścianę, za którą jest pusty pokój">
+  <div class="sticky">
+    <img src="assets/po.webp" alt="">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <div class="wrap caps">
+      <p class="cap">Skuwamy płytki.</p>
+      <p class="cap">Burzymy ściany.</p>
+      <p class="cap">I jest pusto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFEST -->
+<section class="manifest wrap">
+  <div class="label dark-label">Manifest</div>
+  <p class="words" id="manifest">Pusty lokal to czyste konto. Bierzemy na siebie najbrudniejszą część remontu — od starej meblościanki po ostatni worek gruzu — żebyś Ty mógł zacząć od zera, bez kurzu, stresu i szukania pięciu różnych ekip.</p>
+  <div class="stats">
+    <div class="stat"><b data-count="21">0</b><span>rodzajów prac w jednym zleceniu</span></div>
+    <div class="stat"><b data-count="4">0</b><span>proste kroki od zdjęcia do odbioru</span></div>
+    <div class="stat"><b data-count="1">0</b><span>ekipa na całe mieszkanie</span></div>
+    <div class="stat"><b data-count="0" data-from="100" data-suffix="%">100%</b><span>bałaganu zostawionego po nas</span></div>
+  </div>
+</section>
+
+<!-- USŁUGI -->
+<section class="services" id="uslugi">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="label dark-label">Usługi</div>
+        <h2 class="split-h">Jak możemy pomóc?</h2>
+      </div>
+      <div class="filters" aria-label="Filtr usług"><span class="pill"></span><button aria-pressed="true">Wszystkie</button><button aria-pressed="false">Wnętrza</button><button aria-pressed="false">Na zewnątrz</button></div>
+    </div>
+    <div class="cards"></div>
+    <div class="sets">
+      <div><h3>Do gołych ścian</h3><p>Opróżniamy lokal, zrywamy podłogi i tapety, skuwamy płytki, wywozimy gruz i zamiatamy.</p><a class="textbtn" data-set="0,1,2,3,6,7,14,15" href="mailto:kontakt@revserwis.pl">Napisz o ten zestaw</a></div>
+      <div><h3>Łazienka do zera</h3><p>Demontujemy armaturę, skuwamy płytki, usuwamy klej, wywozimy gruz i zamiatamy.</p><a class="textbtn" data-set="2,3,18,14,15" href="mailto:kontakt@revserwis.pl">Napisz o ten zestaw</a></div>
+      <div><h3>Opróżnij i odśwież</h3><p>Wynosimy wyposażenie, malujemy ściany i sufity, wywozimy odpady i zamiatamy.</p><a class="textbtn" data-set="0,20,14,15" href="mailto:kontakt@revserwis.pl">Napisz o ten zestaw</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN MIESZKANIA – WYBÓR PRAC -->
+<section class="plan" id="plan">
+  <div class="wrap">
+    <div class="plan-head">
+      <h2>Kliknij pokój i&nbsp;zaznacz, co ma zniknąć</h2>
+      <p>Wybrane prace znikają z planu i trafiają na listę, którą wyślesz nam e-mailem. Układ jest przykładowy, Twój lokal może wyglądać inaczej.</p>
+    </div>
+    <div class="plan-grid">
+      <svg class="plan-svg" viewBox="0 0 720 680" role="img" aria-label="Przykładowy rzut mieszkania z działką. Pomieszczenia wybierzesz też przyciskami obok.">
+        <defs>
+          <pattern id="pParkiet" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H48M0 12H48M16 0V12M40 12V24"/></pattern>
+          <pattern id="pPlytki" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0H26M0 0V26"/></pattern>
+          <pattern id="pBeton" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12"/></pattern>
+        </defs>
+        <g class="room" data-room="pokoj">
+          <rect class="base" x="20" y="20" width="340" height="250"/>
+          <rect class="it fl" data-t="6" x="20" y="20" width="340" height="250" fill="url(#pParkiet)"/>
+          <rect class="it fl paper" data-t="7" x="31" y="31" width="318" height="228"/>
+          <g class="it" data-t="1"><rect x="60" y="186" width="176" height="60" rx="12"/><path d="M60 226H236M148 186V226"/><rect x="108" y="116" width="80" height="44" rx="6"/><rect x="312" y="90" width="28" height="112" rx="3"/></g>
+          <g class="it" data-t="0"><rect x="232" y="44" width="34" height="34"/><path d="M232 61H266M249 44V78"/><rect x="272" y="50" width="26" height="26"/><path d="M272 63H298"/><circle cx="276" cy="226" r="18"/><path d="M276 208V244M258 226H294M264 214L288 238"/></g>
+          <text class="nm" x="46" y="68">Pokój</text><text class="empty" x="190" y="168">pusto</text>
+        </g>
+        <g class="room" data-room="kuchnia">
+          <rect class="base" x="360" y="20" width="340" height="180"/>
+          <rect class="it fl" data-t="3" x="360" y="20" width="340" height="180" fill="url(#pPlytki)"/>
+          <rect class="it fl plaster" data-t="4" x="369" y="29" width="322" height="162"/>
+          <g class="it" data-t="1"><path d="M480 146H644V34H686V186H480Z"/><rect x="496" y="154" width="46" height="24" rx="5"/><rect x="576" y="152" width="42" height="28"/><circle cx="588" cy="166" r="6"/><circle cx="606" cy="166" r="6"/><rect x="650" y="42" width="30" height="42"/><circle cx="425" cy="130" r="28"/><rect x="414" y="84" width="22" height="14" rx="4"/><rect x="414" y="164" width="22" height="14" rx="4"/></g>
+          <text class="nm" x="386" y="68">Kuchnia</text><text class="empty" x="530" y="132">pusto</text>
+        </g>
+        <g class="room" data-room="przedpokoj">
+          <rect class="base" x="360" y="200" width="170" height="260"/>
+          <rect class="it fl" data-t="6" x="360" y="200" width="170" height="260" fill="url(#pParkiet)"/>
+          <g class="it" data-t="1"><rect x="370" y="264" width="36" height="110"/><path d="M370 319H406M388 264V374"/></g>
+          <rect class="it solid" data-t="9" x="440" y="316" width="86" height="13"/>
+          <g class="it" data-t="8"><path d="M478 456V398M478 398A58 58 0 0 0 420 456"/></g>
+          <text class="nm" x="378" y="242">Przedpokój</text><text class="empty" x="445" y="345">pusto</text>
+        </g>
+        <g class="room" data-room="lazienka">
+          <rect class="base" x="530" y="200" width="170" height="260"/>
+          <rect class="it fl" data-t="3" x="530" y="200" width="170" height="260" fill="url(#pPlytki)"/>
+          <rect class="it fl plaster" data-t="4" x="539" y="209" width="152" height="242"/>
+          <g class="it" data-t="2"><rect x="632" y="268" width="50" height="164" rx="6"/><rect x="639" y="276" width="36" height="148" rx="18"/><circle cx="657" cy="292" r="4"/><rect x="546" y="276" width="14" height="44" rx="3"/><ellipse cx="578" cy="298" rx="19" ry="15"/><rect x="546" y="370" width="42" height="56" rx="8"/><ellipse cx="568" cy="398" rx="12" ry="17"/></g>
+          <text class="nm" x="552" y="242">Łazienka</text><text class="empty" x="615" y="345">pusto</text>
+        </g>
+        <g class="room" data-room="maly">
+          <rect class="base" x="20" y="270" width="340" height="190"/>
+          <rect class="it fl" data-t="6" x="20" y="270" width="340" height="190" fill="url(#pParkiet)"/>
+          <rect class="it fl paper" data-t="7" x="31" y="281" width="318" height="168"/>
+          <g class="it" data-t="1"><rect x="206" y="312" width="130" height="116" rx="6"/><rect x="292" y="322" width="34" height="42" rx="6"/><rect x="292" y="376" width="34" height="42" rx="6"/><path d="M274 312V428"/></g>
+          <g class="it" data-t="10"><rect x="46" y="364" width="68" height="70"/><path d="M46 387H114M46 411H114M69 364V434M92 364V434"/></g>
+          <text class="nm" x="46" y="318">Mały pokój</text><text class="empty" x="190" y="386">pusto</text>
+        </g>
+        <g class="room" data-room="dzialka">
+          <rect class="base" x="20" y="490" width="680" height="170"/>
+          <g class="it" data-t="12"><rect x="262" y="490" width="200" height="82" fill="url(#pBeton)"/></g>
+          <g class="it" data-t="11"><rect x="540" y="534" width="120" height="94"/><path d="M540 534L660 628M660 534L540 628"/></g>
+          <g class="it" data-t="13"><path class="fence" d="M20 490V660H700V490"/></g>
+          <text class="nm" x="46" y="538">Działka</text><text class="empty" x="360" y="592">pusto</text>
+        </g>
+        <path class="walls" d="M420 460H20V20H700V460H480M360 20V120M360 170V350M360 410V460M20 270H360M360 200H420M480 200H700M530 200V350M530 400V460"/>
+      </svg>
+      <div class="plan-panel">
+        <div class="tabs" role="group" aria-label="Wybierz pomieszczenie"></div>
+        <fieldset><legend id="roomName"></legend><div class="ticks" id="roomTasks"></div></fieldset>
+        <button class="textbtn" id="roomAll"></button>
+        <fieldset><legend>Na koniec</legend><div class="ticks" id="endTasks"></div></fieldset>
+        <a class="btn" data-mail href="mailto:kontakt@revserwis.pl">Wyślij listę e-mailem</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEŁNA LISTA PRAC -->
+<section class="works" id="lista">
+  <div class="wrap">
+    <h2>Wszystkie prace</h2>
+    <p class="works-lead">Zamów jedną albo kilka naraz. Dodaj je do listy i wyślij nam e-mailem, a my wycenimy całość.</p>
+    <div class="wgroup"><h3>Opróżnianie i demontaż</h3><ul>
+      <li><h4>Opróżnienie lokalu</h4><p>Wynosimy meble, tekstylia, sprzęty i drobne rzeczy z mieszkań, domów, piwnic i lokali użytkowych. Najpierw oznaczamy to, co zostaje.</p><button class="add" data-task="0" aria-pressed="false" aria-label="Dodaj do listy: Opróżnienie lokalu"><span>Dodaj</span></button></li>
+      <li><h4>Demontaż mebli i AGD</h4><p>Rozkręcamy szafy wnękowe i zabudowy kuchenne, odłączony sprzęt wynosimy.</p><button class="add" data-task="1" aria-pressed="false" aria-label="Dodaj do listy: Demontaż mebli i AGD"><span>Dodaj</span></button></li>
+      <li><h4>Demontaż łazienki</h4><p>Usuwamy wannę, kabinę, WC i umywalkę po zabezpieczeniu instalacji.</p><button class="add" data-task="2" aria-pressed="false" aria-label="Dodaj do listy: Demontaż łazienki"><span>Dodaj</span></button></li>
+      <li><h4>Demontaż drzwi i ościeżnic</h4><p>Zdejmujemy skrzydła i wyjmujemy stare ościeżnice.</p><button class="add" data-task="8" aria-pressed="false" aria-label="Dodaj do listy: Demontaż drzwi i ościeżnic"><span>Dodaj</span></button></li>
+    </ul></div>
+    <div class="wgroup"><h3>Skuwanie i wyburzenia</h3><ul>
+      <li><h4>Skuwanie płytek</h4><p>Glazura, terakota i gres razem z klejem. Także w jednej łazience, w kuchni albo na balkonie.</p><button class="add" data-task="3" aria-pressed="false" aria-label="Dodaj do listy: Skuwanie płytek"><span>Dodaj</span></button></li>
+      <li><h4>Skuwanie tynków</h4><p>Usuwamy stary tynk ze wskazanych ścian.</p><button class="add" data-task="4" aria-pressed="false" aria-label="Dodaj do listy: Skuwanie tynków"><span>Dodaj</span></button></li>
+      <li><h4>Skuwanie wylewek</h4><p>Jastrych, wylewki i podkłady betonowe. Do wyceny przyda się grubość warstwy.</p><button class="add" data-task="5" aria-pressed="false" aria-label="Dodaj do listy: Skuwanie wylewek"><span>Dodaj</span></button></li>
+      <li><h4>Rozbiórka ścian działowych</h4><p>Zaczynamy po sprawdzeniu, czy ściana nie jest nośna i gdzie biegną instalacje.</p><button class="add" data-task="9" aria-pressed="false" aria-label="Dodaj do listy: Rozbiórka ścian działowych"><span>Dodaj</span></button></li>
+      <li><h4>Demontaż pieca kaflowego</h4><p>Rozbieramy piec i wynosimy gruz.</p><button class="add" data-task="10" aria-pressed="false" aria-label="Dodaj do listy: Demontaż pieca kaflowego"><span>Dodaj</span></button></li>
+    </ul></div>
+    <div class="wgroup"><h3>Podłogi, ściany, sufity</h3><ul>
+      <li><h4>Zrywanie podłóg</h4><p>Panele, parkiet, deski, wykładziny i PVC. Napisz, czy usunąć też listwy, podkład i resztki kleju.</p><button class="add" data-task="6" aria-pressed="false" aria-label="Dodaj do listy: Zrywanie podłóg"><span>Dodaj</span></button></li>
+      <li><h4>Usuwanie tapet i kasetonów</h4><p>Zdejmujemy tapety, kasetony sufitowe i boazerię.</p><button class="add" data-task="7" aria-pressed="false" aria-label="Dodaj do listy: Usuwanie tapet i kasetonów"><span>Dodaj</span></button></li>
+      <li><h4>Usuwanie starej farby</h4><p>Zdzieramy łuszczącą się farbę i olejne lamperie.</p><button class="add" data-task="17" aria-pressed="false" aria-label="Dodaj do listy: Usuwanie starej farby"><span>Dodaj</span></button></li>
+      <li><h4>Usuwanie kleju i lepiku</h4><p>Zeszlifowujemy z posadzki klej, lepik i resztki podkładu. Przyślij zdjęcie, bo stary czarny lepik trzeba najpierw zbadać.</p><button class="add" data-task="18" aria-pressed="false" aria-label="Dodaj do listy: Usuwanie kleju i lepiku"><span>Dodaj</span></button></li>
+      <li><h4>Demontaż sufitów podwieszanych</h4><p>Zdejmujemy płyty, podbitkę i stelaż.</p><button class="add" data-task="19" aria-pressed="false" aria-label="Dodaj do listy: Demontaż sufitów podwieszanych"><span>Dodaj</span></button></li>
+    </ul></div>
+    <div class="wgroup"><h3>Na zewnątrz</h3><ul>
+      <li><h4>Rozbiórka obiektu</h4><p>Altany, wiaty, garaże i budynki gospodarcze. Przyślij wymiary i zdjęcia z kilku stron.</p><button class="add" data-task="11" aria-pressed="false" aria-label="Dodaj do listy: Rozbiórka obiektu"><span>Dodaj</span></button></li>
+      <li><h4>Usuwanie betonu</h4><p>Tarasy, schody, płyty i podjazdy.</p><button class="add" data-task="12" aria-pressed="false" aria-label="Dodaj do listy: Usuwanie betonu"><span>Dodaj</span></button></li>
+      <li><h4>Rozbiórka ogrodzenia</h4><p>Ogrodzenia, podmurówki i murki.</p><button class="add" data-task="13" aria-pressed="false" aria-label="Dodaj do listy: Rozbiórka ogrodzenia"><span>Dodaj</span></button></li>
+    </ul></div>
+    <div class="wgroup"><h3>Odświeżanie</h3><ul>
+      <li><h4>Malowanie wewnętrzne</h4><p>Malujemy ściany i sufity. Podaj metraż i kolor, który jest teraz.</p><button class="add" data-task="20" aria-pressed="false" aria-label="Dodaj do listy: Malowanie wewnętrzne"><span>Dodaj</span></button></li>
+      <li><h4>Malowanie zewnętrzne</h4><p>Napisz, co odświeżyć, na przykład elewację, garaż albo ogrodzenie, i dołącz zdjęcia.</p><button class="add" data-task="21" aria-pressed="false" aria-label="Dodaj do listy: Malowanie zewnętrzne"><span>Dodaj</span></button></li>
+    </ul></div>
+    <div class="wgroup"><h3>Na koniec</h3><ul>
+      <li><h4>Wyniesienie i wywóz odpadów</h4><p>Wynosimy worki z gruzem, ładujemy i wywozimy uzgodnione odpady.</p><button class="add" data-task="14" aria-pressed="false" aria-label="Dodaj do listy: Wyniesienie i wywóz odpadów"><span>Dodaj</span></button></li>
+      <li><h4>Sprzątanie końcowe</h4><p>Zamiatamy pomieszczenia lub teren i razem sprawdzamy wykonane prace.</p><button class="add" data-task="15" aria-pressed="false" aria-label="Dodaj do listy: Sprzątanie końcowe"><span>Dodaj</span></button></li>
+      <li><h4>Inne prace</h4><p>Nie widzisz swojej pracy na liście? Dodaj tę pozycję i opisz ją w wiadomości.</p><button class="add" data-task="16" aria-pressed="false" aria-label="Dodaj do listy: Inne prace"><span>Dodaj</span></button></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- PRZED / PO – PRZYPIĘTE, STEROWANE SCROLLEM -->
+<section class="transform" id="efekt">
+  <div class="sticky">
+    <div class="wrap t-grid">
+      <div class="t-copy">
+        <div class="label">Pełny zakres</div>
+        <h2>Jedna ekipa.<br><em>Zero</em> rzeczy<br>do zostawienia.</h2>
+        <p>Powiedz nam, co chcesz zachować. Resztę wyniesiemy, zdemontujemy zabudowy i usuniemy stare okładziny. Na koniec wywieziemy odpady i zamieciemy pomieszczenia.</p>
+        <div class="meter"><span>Postęp prac</span><b id="tPct">0%</b><i><u id="tBar"></u></i></div>
+        <a class="btn" data-set="0,1,2,3,6,7,14,15" href="mailto:kontakt@revserwis.pl" data-magnetic><svg><use href="#mail"/></svg>Napisz o pełny zakres</a>
+      </div>
+      <figure class="t-visual">
+        <div class="t-frame">
+          <img src="assets/po.webp" alt="Pusty, uprzątnięty pokój">
+          <img class="t-before" src="assets/przed.webp" alt="Ten sam pokój przed opróżnieniem">
+          <div class="t-line"></div>
+          <span class="tag tag-a">Przed</span><span class="tag tag-b">Po</span>
+        </div>
+        <figcaption>Przewijaj, aby opróżnić pokój. Wizualizacja.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- INTERAKTYWNE SKUWANIE -->
+<section class="play" id="sprobuj">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <div class="label dark-label">Spróbuj sam</div>
+      <h2 class="split-h">Opróżnij pokój jednym ruchem.</h2>
+      <p>Przeciągnij kursorem albo palcem po zdjęciu i usuń stare wyposażenie. Na miejscu robimy to samo, tylko razem z workami gruzu, wynoszeniem i wywozem.</p>
+      <div class="play-stat"><b id="playPct">0%</b><span>pokoju<br>opróżnione</span></div>
+      <div class="play-meter"><i id="playBar"></i></div>
+      <div class="actions"><button class="btn outline" id="playReset">Od nowa</button><a class="btn" data-mail href="mailto:kontakt@revserwis.pl" data-magnetic><svg><use href="#mail"/></svg>Zleć to nam</a></div>
+    </div>
+    <div class="play-stage reveal-clip" data-brush>
+      <img src="assets/nowe.webp" alt="Pusty pokój po pracach – wizualizacja">
+      <canvas id="scratch" aria-label="Interaktywne zdjęcie: przeciągnij, aby usunąć stare wyposażenie"></canvas>
+      <canvas id="rubble" aria-hidden="true"></canvas>
+      <span class="play-hint" aria-hidden="true"><svg><use href="#drag"/></svg>Przeciągnij, aby skuwać</span>
+      <div class="play-done" aria-live="polite"><b>Pusto!</b><span>Tak wygląda lokal po naszej ekipie.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES – POZIOMY SCROLL -->
+<section class="process" id="proces">
+  <div class="sticky">
+    <div class="wrap p-head">
+      <div><div class="label dark-label">Proces</div><h2 class="split-h">Jak działamy</h2></div>
+      <div class="p-progress"><i id="pBar"></i></div>
+    </div>
+    <div class="p-track" id="pTrack">
+      <article class="step"><b>01</b><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="2"/><circle cx="21" cy="12" r="2"/><path d="m4 23 8-9 7 8 4-4 6 6"/></svg><h3>Opis i zdjęcia</h3><p>Wybierz prace i podaj metraż. Do wiadomości dołącz zdjęcia pomieszczeń lub obiektu, wejścia i miejsca na kontener.</p></article>
+      <article class="step"><b>02</b><svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="23" rx="2"/><path d="M10 2v6m12-6v6M5 12h22m-16 8 4 4 7-8"/></svg><h3>Wycena i termin</h3><p>Ustalamy zakres demontażu, zabezpieczenia i transport odpadów. Jeśli potrzeba oględzin, umawiamy wizytę przed wyceną.</p></article>
+      <article class="step"><b>03</b><svg viewBox="0 0 32 32"><path d="M3 22v-6a13 13 0 0 1 9-12m8 0a13 13 0 0 1 9 12v6M1 22h30v5H1zM12 14V2h8v12"/></svg><h3>Prace rozbiórkowe</h3><p>Zabezpieczamy przejścia i elementy, które zostają. Wynosimy wyposażenie, demontujemy zabudowy i usuwamy wskazane warstwy.</p></article>
+      <article class="step"><b>04</b><svg viewBox="0 0 32 32"><path d="M2 25V7h18v18h-7m7-12h6l4 6v6h-2M2 25h3m15-6h10"/><circle cx="9" cy="25" r="4"/><circle cx="24" cy="25" r="4"/></svg><h3>Wywóz i odbiór</h3><p>Wynosimy worki z gruzem, wywozimy uzgodnione odpady i zamiatamy teren. Razem sprawdzamy wykonane prace.</p></article>
+      <article class="step final"><h3>Twój lokal jest<br><em>pusty.</em></h3><a class="btn" data-mail href="mailto:kontakt@revserwis.pl" data-magnetic><svg><use href="#mail"/></svg>Zacznij od kroku 01</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="wrap faq">
+  <div class="faq-side"><div class="label dark-label">FAQ</div><h2 class="split-h">O co pytają klienci?</h2><p>Nie ma tu Twojego pytania? Zadzwoń pod <a href="tel:+48735396534">735&nbsp;396&nbsp;534</a> albo napisz na <a href="mailto:kontakt@revserwis.pl">kontakt@revserwis.pl</a>.</p></div>
+  <div class="faq-list">
+    <details><summary>Od czego zależy cena?<i></i></summary><div class="ans"><p>Liczy się powierzchnia i rodzaj materiału, grubość wylewki, ilość wyposażenia oraz gruzu. Na koszt wynoszenia wpływa też piętro, dostęp do windy i odległość do auta lub kontenera.</p></div></details>
+    <details><summary>Czy można zamówić tylko skuwanie płytek?<i></i></summary><div class="ans"><p>Tak. Możesz zlecić pojedynczą pracę w łazience, kuchni lub na balkonie. Zaznacz osobno, jeśli gruz mamy też wynieść i wywieźć.</p></div></details>
+    <details><summary>Co oznacza lokal gotowy do remontu?<i></i></summary><div class="ans"><p>Po pełnym zakresie lokal jest opróżniony i zamieciony, a wskazane okładziny i wyposażenie usunięte. Nie wyrównujemy ścian ani podłóg i nie naprawiamy podłoża.</p></div></details>
+    <details><summary>Czy robicie też remonty?<i></i></summary><div class="ans"><p>Nie. Opróżniamy, demontujemy i skuwamy, a naprawy i wykończenie zostawiamy Twojej ekipie remontowej. Jeśli lokal wymaga tylko odświeżenia, możemy go pomalować wewnątrz lub na zewnątrz.</p></div></details>
+    <details><summary>Czy można wyburzyć każdą ścianę?<i></i></summary><div class="ans"><p>Przed wyceną sprawdzamy, czy to ściana działowa, gdzie biegną instalacje i jaką dokumentację ma właściciel. Przy wątpliwościach potrzebna jest ocena konstruktora. Ingerencja w konstrukcję nie wchodzi w standardowy zakres.</p></div></details>
+    <details><summary>Jak przygotować obiekt na zewnątrz?<i></i></summary><div class="ans"><p>Prześlij wymiary, zdjęcia z kilku stron i szerokość wjazdu. Zaznacz, czy trzeba usunąć fundamenty. Przed rozpoczęciem ustalamy dostęp, potrzebne dokumenty oraz sposób zabezpieczenia instalacji i otoczenia.</p></div></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="kontakt">
+  <div class="wrap">
+    <h2 class="cta-title" aria-label="Co mamy usunąć?"><span data-fill>Co mamy</span><span data-fill>usunąć?</span></h2>
+    <a class="btn huge" data-mail href="mailto:kontakt@revserwis.pl" data-magnetic><svg><use href="#mail"/></svg>Napisz e-mail</a>
+    <div class="contact">
+      <div><span>Zadzwoń</span><a href="tel:+48735396534">735 396 534</a></div>
+      <div><span>Napisz</span><a href="mailto:kontakt@revserwis.pl">kontakt@revserwis.pl</a><button class="textbtn" id="copyMail">Kopiuj adres</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap bar">
+    <a class="logo" href="#start"><img src="assets/mark.svg" alt=""><span>Pusty<b>Lokal</b></span></a>
+    <span class="where">Słupsk i okolice</span>
+    <a href="#uslugi">Usługi</a><a href="#faq">FAQ</a><a href="tel:+48735396534">735 396 534</a><a href="mailto:kontakt@revserwis.pl">kontakt@revserwis.pl</a>
+  </div>
+  <div class="giant" aria-hidden="true"><span>PUSTY</span><span>LOKAL</span></div>
+  <div class="wrap copy"><span>© <span id="year"></span> PustyLokal</span><a class="powered" href="https://www.revserwis.pl" target="_blank" rel="noopener">Powered by <b>www.revserwis.pl</b><svg><use href="#arrow"/></svg></a><a href="#start">Do góry ↑</a></div>
+</footer>
+
+<a href="#start" id="toTop" aria-label="Wróć na górę"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="val"/></svg><span>↑</span></a>
+
+<!-- PASEK SZYBKIEGO KONTAKTU -->
+<div id="dock">
+  <a href="tel:+48735396534" class="dock-tel"><svg><use href="#phone"/></svg>Zadzwoń</a>
+  <span id="dockCount" role="status"></span>
+  <a class="btn small" data-mail href="mailto:kontakt@revserwis.pl">Napisz</a>
+</div>
+
+<!-- DIALOGI -->
+<dialog id="gallery" aria-label="Wizualizacja przed i po">
+  <button class="close" aria-label="Zamknij">×</button>
+  <div class="compare" data-cursor="Przesuń">
+    <img src="assets/nowe.webp" alt="Mieszkanie przygotowane do remontu">
+    <img src="assets/stare.webp" alt="Mieszkanie z meblami i tapetami">
+    <span>Przed</span><span>Po</span>
+    <i><svg><use href="#drag"/></svg></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Przesuń, żeby porównać mieszkanie przed i po pracach">
+  </div>
+  <p>Przesuń suwak, aby porównać pokój przed opróżnieniem i po pracach. Wizualizacja.</p>
+</dialog>
+
+<dialog id="detail" aria-labelledby="jobTitle">
+  <button class="close" aria-label="Zamknij">×</button>
+  <img alt="">
+  <div class="pad"><h2 id="jobTitle"></h2><p></p><ul></ul><div class="actions"><a class="btn" id="jobMail" href="mailto:kontakt@revserwis.pl"><svg><use href="#mail"/></svg>Napisz e-mail</a><a class="btn outline" href="tel:+48735396534"><svg><use href="#phone"/></svg>735 396 534</a></div></div>
+</dialog>
+
+</body>
+</html>
