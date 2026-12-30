@@ -1,0 +1,32 @@
+/* podstrony usług (razem ze style.css) */
+.sub header{position:sticky}
+.sub .bar{height:70px;gap:26px}
+.sub-all{margin-left:auto;font-weight:700;font-size:15px}
+.sub-all:hover,.crumbs a:hover{color:var(--accent)}
+.sub-hero{display:grid;grid-template-columns:1.15fr 1fr;background:var(--night);color:#fff;min-height:min(76vh,720px)}
+.sub-copy{padding:clamp(44px,6vw,96px) 8% clamp(44px,6vw,96px) max(5vw,calc((100vw - 1400px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.sub .crumbs{display:block;font-weight:400;font-size:15px;color:#b5b3a9;position:static;background:none;padding:0}
+.sub .crumbs a{padding:0;text-decoration:underline;text-underline-offset:3px}.sub .crumbs a:after{display:none}
+.sub h1{font-size:clamp(40px,5.2vw,84px);margin:26px 0 24px;overflow-wrap:break-word}
+.sub-copy>p{color:#e4e1d6;font-size:clamp(17px,1.35vw,20px);max-width:32em;margin-bottom:32px}
+.sub-hero>img{width:100%;height:100%;object-fit:cover;min-height:0}
+.sub-body{padding:clamp(60px,7vw,110px) 0}
+.sub-body>section{display:grid;grid-template-columns:1fr 1.5fr;gap:6%;padding:clamp(30px,3.4vw,50px) 0;border-bottom:1px solid var(--line)}
+.sub-body>section:last-child{border:0}
+.sub-body h2,.related h2{font-size:clamp(27px,2.5vw,40px);line-height:1.1}
+.sub-body p{font-size:18px;color:#3f403a;max-width:38em}
+.qa h3{font-size:20px;margin-bottom:8px}.qa p{margin-bottom:28px}
+.sub-cta{background:var(--accent);padding:clamp(60px,7vw,110px) 0}
+.sub-cta p{color:#3d3410;font-size:19px;margin:16px 0 34px}
+.sub-contact{display:flex;flex-wrap:wrap;gap:12px 7%;font:700 clamp(27px,3.9vw,62px)/1.2 Inter;letter-spacing:-.06em}
+.sub-contact a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
+.sub .related{display:grid;gap:0;padding:clamp(60px,7vw,100px) 0;font-size:clamp(19px,1.6vw,24px)}
+.related h2{margin-bottom:20px}
+.sub .related a{border-top:1px solid var(--line);padding:17px 0}.related a:hover{color:#8a6400}
+.sub footer{border:0}
+@media(max-width:820px){
+  .sub .bar{gap:12px}.sub-all{display:none}.sub .tel{margin-left:auto}
+  .sub-hero,.sub-body>section{grid-template-columns:1fr}
+  .sub-copy{padding-inline:5%}.sub-hero>img{height:260px}
+  .sub-body>section{gap:16px}
+}
